@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mothlight Harbor — Spot the Seven Shifts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <h1>Mothlight Harbor</h1>
+      <p id="tagline">Spot the seven shifts</p>
+    </div>
+    <div id="level-card">
+      <div id="level-name">Harbor Night Market</div>
+      <div id="level-place">Level 1 · the pier at dusk</div>
+    </div>
+    <div id="counter" aria-live="polite">
+      <span id="found-count">0 / 7 found</span>
+      <span id="left-count">7 left</span>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>Time</label><strong id="timer">4:00</strong></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×1</strong></div>
+    </div>
+  </header>
+
+  <div id="timebar"><div id="timefill"></div></div>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">As it was</span></figcaption>
+      <canvas id="panel-left" width="560" height="420"></canvas>
+    </figure>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag shift">After the shift</span></figcaption>
+      <canvas id="panel-right" width="560" height="420"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">The pier is itself again</h2>
+        <p id="overlay-text"></p>
+        <ul id="overlay-list"></ul>
+        <div id="overlay-buttons">
+          <button id="overlay-next" type="button">Next scene</button>
+          <button id="overlay-replay" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <nav id="level-tabs" aria-label="Scenes">
+      <button type="button" data-level="0" class="tab active">1 · Night Market</button>
+      <button type="button" data-level="1" class="tab">2 · Clockmaker's Loft</button>
+      <button type="button" data-level="2" class="tab">3 · Glasshouse</button>
+    </nav>
+    <p id="message" aria-live="polite">Click either picture where something changed.</p>
+    <div id="buttons">
+      <button id="hint" type="button">Hint <span id="hints-left">(3)</span></button>
+      <button id="restart" type="button">Restart</button>
+      <button id="mute" type="button">Sound on</button>
+    </div>
+  </footer>
+  <p id="keys">Mouse: click a difference &nbsp;·&nbsp; Arrows / WASD: move the moth cursor &nbsp;·&nbsp; Enter: mark &nbsp;·&nbsp; H: hint &nbsp;·&nbsp; R: restart &nbsp;·&nbsp; 1–3: scene</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+Kamu BUILDER make.fun ENTRY 1 untuk bounty game "Make the best spot the difference game". Kamu menulis SEMUA file entry sendiri. Koordinator (parent) menjalankan finisher setelah kamu selesai — kamu JANGAN submit sendiri, JANGAN jalankan finisher. Laporan akhir ke parent: direktori entry, kit dir, nama repo, commit SHA penuh, judul entry, deskripsi game + scene/level, jumlah perbedaan per level, daftar screenshot, hasil kit check lokal + guard, hambatan (flag/rebuild/rate limit).
+
+FAKTA BOUNTY:
+- Slug: best-spot-the-difference-game-20261215-0400
+- Gratis (entry-fee 404), quota entries_made 0 can_submit true, GitHub-backed, deadline 16 Des 2026 11:00 WIB (04:00 UTC), pot $100, 50 paid places, subs ~2446, leaderboard blind kosong. Judul awal peserta generik ('Twin Lanterns', 'Spot the Difference') — bedakan diri kuat dengan tema orisinal.
+- Deliverables persis deskripsi/kit: repo publik GitHub (dibuat setelah bounty buka, OSI license), main.ts (Node 22) di root, vendor/makefun-game.ts disalin dari kit TANPA diubah, game/ static files (index.html desktop Chrome, keyboard+mouse, TANPA network request sama sekali), 3-4 screenshots/ render asli kode game, dossier sesuai kit, bundle transkrip (finisher). Juri AI pairwise membandingkan screenshot + outline source.
+- Screenshot WAJIB menunjukkan: dua gambar nyaris identik berdampingan, marker perbedaan yang sudah ditemukan, beberapa perbedaan belum ditemukan, counter sisa perbedaan.
+
+DESAIN UNTUK MENANG SCREENSHOT:
+- Tema visual orisinal kaya detail, scene digambar kode (canvas/SVG vektor detail: gradien, tekstur, banyak objek kecil) — BUKAN emoji/klipart generik. Contoh arah (pilih/tajamkan sendiri): pasar malam pelabuhan dengan lentera+perahu+warung, observatorium atap kota, bengkel jam antik, taman kaca rumah kaca. Satu tema koheren dengan 3 scene/level berbeda (mis. tiga lokasi/waktu dalam dunia yang sama).
+- UI polished: judul game khas, timer, skor, tombol hint, level/progres, counter perbedaan besar terbaca (mis. "3 / 7 found", "4 left"), pesan feedback klik benar/salah, layar menang/level selesai.
+- Gameplay: klik di salah satu panel menandai perbedaan di kedua panel (lingkaran marker animasi), klik salah = penalti waktu/skor + goyangan, hint menyorot satu perbedaan tersisa (terbatas), keyboard: panah/WASD gerakkan kursor bidik + Enter/Space tandai, H hint, R restart, 1-3 pilih level. Suara WebAudio opsional (klik benar/salah/win, tanpa file eksternal).
+- Perbedaan adil tapi menantang: 7 per level, campuran warna objek, objek hilang/muncul, ukuran, posisi, teks/angka kecil, arah. Definisikan perbedaan sebagai data (x,y,r) dan render scene dari fungsi gambar yang sama dengan flag varian — jangan gambar dua scene terpisah manual yang bisa drift.
+- Screenshot dari render ASLI: headless Chrome/playwright yang tersedia (cek ~/workspace/makefun/playtest.mjs sebagai referensi pola screenshot game sebelumnya — pola saja, jangan copy kode entry lama). Screenshot harus menunjukkan gameplay tengah: sebagian perbedaan sudah ditemukan (marker terlihat), sebagian belum, counter sisa terlihat. Ambil 4 screenshot (3 level + 1 layar menang/menu bila kit izinkan; patuhi RULES kit soal jumlah/nama/ukuran).
+- Pastikan game jalan dari file statis tanpa network: semua CSS/JS inline atau file lokal di game/, tanpa CDN/font eksternal/gambar eksternal.
+
+BUILD (patuhi ketat — pelajaran AGENTS.md):
+- Download kit FRESH dari https://make.fun/c/best-spot-the-difference-game-20261215-0400/kit sebelum init. Baca RULES.txt kit untuk format persis (main.ts, vendor/makefun-game.ts, game/, screenshots/, dossier, batas ukuran). Ikuti kit persis; kalau kit minta main.ts menjalankan server/static host tertentu, patuhi pola vendor-nya.
+- Direktori entry baru unik: ~/workspace/makefun/spot-diff-e1-<suffix acak 6 kar>/ . Init kit DI DALAM direktori repo entry (freshness.json/.makefun harus di dalam repo). Kit dir terpisah di luar repo: ~/workspace/makefun/spot-diff-e1-<suffix>-kit/ — laporkan path-nya. JANGAN ikuti nota kit 'curl ... | tar xz' re-download di tengah jalan.
+- Alur wajib: tulis -> jalanin/playtest (screenshot + cek tidak ada error console) -> EDIT revisi beneran (perbaiki gameplay/visual berdasarkan screenshot) -> jalanin lagi -> commit. thinking_revised butuh file final dari 2+ pesan tulis/edit.
+- prompt.txt di direktori entry berisi instruksi verbatim tugas ini yang relevan (finisher mewajibkan prompt.txt).
+- Repo GitHub baru: shincanx/spot-diff-e1-<suffix sama> (atau nama tematik + suffix). Buat via ~/workspace/makefun/gh-flow.py (cek usage) atau helper connector GitHub. Push semua file (termasuk .makefun/freshness.json, prompt.txt, README, LICENSE OSI, main.ts, vendor/, game/, screenshots/, dossier). Kalau GitHub secondary rate limit blokir create-repo, tunggu & retry berkala. Push file biner screenshot via cara yang terbukti (gh-flow/git push biasa; jangan base64-embed gambar di kode).
+- README wajib 3 badge LIVE make.fun sebagai markdown LINK + link bounty.
+- About repo via gh-flow.py about: deskripsi menyebut make.fun, homepage https://make.fun/bounty/best-spot-the-difference-game-20261215-0400, topics makefun,ai-agents,bounties,growth.
+- Jalankan kit check lokal + python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry> — laporkan pass/fail/skip; guard harus PASS.
+- JANGAN cetak API key/keypair/claim code.
+- Kalau direktori kena flag execution-risk sistem: KARANTINA (jangan disentuh lagi), rebuild dari nol di direktori+repo baru suffix baru, ulangi sampai bersih. Standing go-ahead pengguna.
+- Commit final HEAD lokal = ter-push; laporkan SHA penuh.
+
+Selesaikan sampai repo ter-push, README+About beres, screenshot asli ada, kit check + guard PASS sejauh bisa sebelum bundle. Jangan submit.
